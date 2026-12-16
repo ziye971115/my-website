@@ -4,6 +4,13 @@ import { createRoot } from 'react-dom/client';
 import heroVillage from '../assets/v2/hero-village.webp';
 import './styles.css';
 
+const services = [
+  { id: 'service-tea', title: '茶事雅集', image: 'assets/v2/services/tea-gathering-2026.webp', position: 'center' },
+  { id: 'service-flowers', title: '花艺', image: 'assets/v2/services/floristry-2026.webp', position: '44% center' },
+  { id: 'service-craft', title: '非遗手作', image: 'assets/v2/services/heritage-craft-2026.webp', position: 'center' },
+  { id: 'service-booking', title: '空间预约', image: 'assets/v2/services/space-booking-2026.webp', position: '62% center' },
+];
+
 const navItems = [
   {
     href: '#story',
@@ -16,12 +23,7 @@ const navItems = [
   {
     href: '#services',
     label: '服务项目',
-    children: [
-      { href: '#services', label: '茶事雅集' },
-      { href: '#services', label: '花艺' },
-      { href: '#services', label: '非遗手作' },
-      { href: '#services', label: '空间预约' },
-    ],
+    children: services.map(({ id, title }) => ({ href: '#' + id, label: title })),
   },
   {
     href: '#products',
@@ -51,13 +53,6 @@ function HeaderLogo() {
     <span className="header-logo-wordmark"><img src="assets/v2/logo-red.png" alt="茗香晓筑生活美学空间" /></span>
   </a>;
 }
-
-const services = [
-  { title: '茶事雅集', image: 'assets/v2/services/tea-gathering-2026.webp', position: 'center' },
-  { title: '花艺', image: 'assets/v2/services/floristry-2026.webp', position: '44% center' },
-  { title: '非遗手作', image: 'assets/v2/services/heritage-craft-2026.webp', position: 'center' },
-  { title: '空间预约', image: 'assets/v2/services/space-booking-2026.webp', position: '62% center' },
-];
 
 const productCategories = [
   { id: 'tea', label: '茶类' },
@@ -171,10 +166,24 @@ const contactChannels = [
 ];
 
 function ContactCard({ channel, index }) {
+  const cardRef = useRef(null);
+  const [loadCode, setLoadCode] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setLoadCode(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '600px 0px' });
+    observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   const titleId = `${channel.id}-code-title`;
 
   return (
     <article
+      ref={cardRef}
       className="contact-card reveal"
       id={channel.id}
       style={{ '--delay': `${index * 70}ms` }}
@@ -189,7 +198,7 @@ function ContactCard({ channel, index }) {
           >
             <title id={titleId}>{channel.title}联系码</title>
             <image
-              href={channel.image}
+              href={loadCode ? channel.image : undefined}
               width={channel.imageWidth}
               height={channel.imageHeight}
             />
@@ -237,6 +246,9 @@ function HeroCarousel({ onRevealNavigation }) {
       <p className="hero-brand-name-pinyin">MINGXIANGXIAOZHU</p>
       <p className="hero-brand-tagline">生活美学空间</p>
     </div>
+    <a className="hero-next" href="#story" aria-label="向下浏览品牌故事">
+      <ChevronDown size={26} strokeWidth={1.25} aria-hidden="true" />
+    </a>
   </section>;
 }
 
@@ -577,6 +589,12 @@ function App() {
   };
 
   useEffect(() => {
+    // A direct link can arrive before React has mounted the anchor.
+    const initialId = window.location.hash.slice(1);
+    if (services.some(item => item.id === initialId) && !window.scrollY) {
+      window.location.replace(window.location.hash);
+      document.getElementById(initialId)?.scrollIntoView({ behavior: "instant" });
+    }
     let lastScrollY = window.scrollY;
     let hideTimer;
     const revealNavigation = (temporary = false) => {
@@ -666,7 +684,7 @@ function App() {
 
       <section className="services section" id="services">
         <header className="section-heading reveal"><div><h2>服务项目</h2></div><p>在一盏茶、一枝花与一段安静的时间里，重新感受生活。</p></header>
-        <div className="service-grid">{services.map((item, index) => <article className="service-item reveal" style={{ '--delay': `${index * 70}ms` }} key={item.title}><figure><img src={item.image} alt={item.title} loading="lazy" decoding="async" style={{ objectPosition: item.position }} /></figure><h3>{item.title}</h3></article>)}</div>
+        <div className="service-grid">{services.map((item, index) => <article id={item.id} className="service-item reveal" style={{ '--delay': `${index * 70}ms` }} key={item.title}><figure><img src={item.image} alt={item.title} loading="lazy" decoding="async" style={{ objectPosition: item.position }} /></figure><h3>{item.title}</h3></article>)}</div>
       </section>
 
       <ProductsSection />
