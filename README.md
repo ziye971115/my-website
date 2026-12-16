@@ -4,7 +4,8 @@
 
 网站用于介绍茗香晓筑、展示产品与空间，并为到店预约、雅集报名和品牌合作提供联系入口。
 
-- 网站地址：[yejuantea.com](https://yejuantea.com/)
+- 中文网站：[yejuantea.com](https://yejuantea.com/)
+- English：[yejuantea.com/en/](https://yejuantea.com/en/)
 - 代码仓库：[ziye971115/my-website](https://github.com/ziye971115/my-website)
 - 品牌理念：凡是生活，皆可美学。
 
@@ -23,7 +24,9 @@
 
 | 文件或目录 | 用途 | 什么时候需要修改 |
 | --- | --- | --- |
-| [`src/main.jsx`](src/main.jsx) | 网站页面、文字内容、导航和交互 | 改介绍、服务项目、产品信息、联系方式 |
+| [`src/main.jsx`](src/main.jsx) | 两种语言共用的组件、导航和交互 | 改结构、图片、产品与联系渠道 |
+| [`src/copy.js`](src/copy.js) | 中英文对照文案 | 每一项依次为中文、英文，维护时同时核对 |
+| [`en/index.html`](en/index.html) | 英文页面入口 | 修改英文标题、描述或语言链接 |
 | [`src/styles.css`](src/styles.css) | 全站样式与手机适配 | 改颜色、字体、间距、排版 |
 | [`assets/`](assets/) | 照片、标志、产品图等素材 | 增加或替换图片，再在页面代码中调整图片路径 |
 | [`index.html`](index.html) | 网页标题、描述和页面入口 | 改浏览器标签页名称与网站简介 |
@@ -31,7 +34,7 @@
 | [`vite.config.js`](vite.config.js) | 网站构建配置，包含素材复制逻辑 | 调整打包方式 |
 | [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) | GitHub Pages 自动构建与发布流程 | 调整 GitHub Pages 部署 |
 
-**日常改文字，主要看 `src/main.jsx`；改外观，看 `src/styles.css`；换照片，看 `assets/`。**
+**日常改文字，主要看 `src/copy.js`；改外观，看 `src/styles.css`；换照片，看 `assets/`。**
 
 `dist/` 是运行构建命令后生成的网站发布文件，不是日常编辑的源代码目录，也不纳入 Git 版本管理。应修改源文件后重新构建。
 

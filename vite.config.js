@@ -16,5 +16,10 @@ const copyStaticAssets = () => ({
 
 export default defineConfig({
   base: './',
+  build: {
+    rolldownOptions: {
+      input: { zh: resolve('index.html'), en: resolve('en/index.html') },
+    },
+  },
   plugins: [react(), copyStaticAssets()],
 });
